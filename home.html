@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Notes</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* Form Styling */
+        form {
+            width: 60%;
+            margin: 20px auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #4a90e2;
+            outline: none;
+            box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #357abd;
+        }
+
+        /* Notes */
+        .note {
+            width: 60%;
+            margin: 15px auto;
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .note:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .note-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .note-content {
+            margin: 12px 0;
+            line-height: 1.6;
+            color: #555;
+            text-align: justify;
+        }
+
+        .note-date {
+            font-size: 0.85em;
+            color: #888;
+            text-align: right;
+        }
+        .actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+}
+
+/* REMOVE width:100% from buttons */
+
+/* search */
+.search-container {
+            width: 60%;
+            margin: 20px auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-box input {
+            flex: 1;
+            margin-top: 0;
+            padding: 12px 15px;
+            font-size: 16px;
+        }
+         .search-box button:hover {
+            background: linear-gradient(135deg, #5a67d8, #6b46a0);
+        }
+
+        .clear-search {
+            background: #a0aec0;
+            width: auto;
+            margin-top: 0;
+            padding: 12px 25px;
+        }
+
+        .clear-search:hover {
+            background: #718096;
+        }
+        .search-info {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e8f0fe;
+            border-radius: 8px;
+            color: #4a90e2;
+            font-size: 14px;
+            text-align: center;
+        }
+
+
+/* REMOVE width:100% from buttons */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* IMPORTANT: remove full width */
+.actions button {
+    width: auto;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Colors */
+.edit-btn {
+    background: #f5a623;
+}
+
+.delete-btn {
+    background: #e74c3c;
+}   </style>
+</head>
+
+<body>
+
+    <h1>My Notes</h1>
+
+    
+
+    <!-- Add Note Form -->
+    <form method="POST" action="{% url 'addNote' %}">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Title" required>
+        <textarea name="content" placeholder="Content" rows="5"></textarea>
+        <button type="submit">Add Note</button>
+    </form>
+
+    <!-- Display Notes -->
+    <!-- Display Notes -->
+{% for note in notes %}
+<div class="note">
+    <div class="note-title">{{ note.title }}</div>
+    <div class="note-content">{{ note.content }}</div>
+    <div class="note-date">
+        Created: {{ note.is_created|date:"Y-m-d H:i" }}
+    </div>
+
+    <div class="actions">
+    
+   
+    <a href="{% url 'delete_note' note.pk %}">
+        <button type="submit" class="delete-btn">🗑 Delete</button>
+    </a>
+
+    
+
+</div>
+
+    </div>
+</div>
+{% endfor %}
+
+</body>
+</html>
